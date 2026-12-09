@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Availability Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>TeamTrack</h2>
+    <p class="side-label">WORKSPACE</p>
+    <a class="active" href="/">▦ Dashboard</a>
+    <a href="#members">♙ Team Members</a>
+    <div class="sidebar-bottom">Team Availability Management</div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h1>Team Availability</h1>
+            <p>Manage your team's availability in one place.</p>
+        </div>
+        <div class="admin-profile">
+            <div class="avatar">A</div>
+            <span>Administrator</span>
+        </div>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <h2>Welcome to your Team Dashboard 👋</h2>
+            <p>Monitor your team's availability and manage members.</p>
+        </div>
+        <span class="live-status">● System Active</span>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <div class="stat-icon blue">♙</div>
+            <p>Total Members</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <p>Available</p>
+            <h2 id="availableCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon red">×</div>
+            <p>Unavailable</p>
+            <h2 id="unavailableCount">0</h2>
+        </div>
+    </section>
+
+    <section class="members-section" id="members">
+
+        <div class="section-heading">
+            <div>
+                <h2>Team Members</h2>
+                <p>Manage member information and availability.</p>
+            </div>
+            <button class="add-btn" onclick="openModal()">
+                + Add Member
+            </button>
+        </div>
+
+        <div class="toolbar">
+            <input type="text" id="searchInput"
+                   placeholder="Search by name or email..."
+                   oninput="renderMembers()">
+
+            <select id="statusFilter" onchange="renderMembers()">
+                <option value="all">All Members</option>
+                <option value="available">Available</option>
+                <option value="unavailable">Unavailable</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>TEAM MEMBER</th>
+                        <th>ROLE</th>
+                        <th>AVAILABILITY</th>
+                        <th>LAST UPDATED</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="memberTable">
+                    <tr>
+                        <td colspan="5">Loading team members...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p id="emptyMessage" class="empty-message" hidden>
+            No team members found.
+        </p>
+
+    </section>
+
+    <footer>
+        © 2026 TeamTrack. Team Availability Management System.
+    </footer>
+
+</main>
+
+<!-- Add Member Modal -->
+<div class="modal" id="memberModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Add New Member</h2>
+            <button class="close-btn" onclick="closeModal()">×</button>
+        </div>
+
+        <form id="memberForm">
+            <label>Full Name</label>
+            <input type="text" id="memberName"
+                   placeholder="Enter full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="memberEmail"
+                   placeholder="Enter email address" required>
+
+            <label>Job Role</label>
+            <input type="text" id="memberRole"
+                   placeholder="Enter job role" required>
+
+            <button type="submit" class="submit-btn">
+                Add Team Member
+            </button>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
